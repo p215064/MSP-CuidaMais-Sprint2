@@ -139,7 +139,7 @@ try {
   completed.push('Configurações Casa e Instituição');
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Cuida+ — início' }).click();
+  await page.getByRole('button', { name: 'Cuida+: início' }).click();
   await page.getByRole('heading', { name: 'Bom dia. Como está a Maria?' }).waitFor();
   const dimensions = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: window.innerWidth }));
   assert.ok(dimensions.content <= dimensions.viewport, `Overflow horizontal: ${dimensions.content} > ${dimensions.viewport}`);
