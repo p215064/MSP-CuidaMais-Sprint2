@@ -1,0 +1,32 @@
+Cuida+ Sprint 2: catálogo da arquitetura
+
+Bloco de sistema: Cuida+
+Subsistemas: Interface e acesso; Acompanhamento; Segurança e monitorização; Integração e infraestrutura.
+
+Interface e acesso
+Partes: ReactUI, RestClient, ExpressAPI, ConfigurationService, StateView.
+Ligações: ReactUI para RestClient; RestClient para ExpressAPI; ExpressAPI para ConfigurationService.
+
+Acompanhamento
+Partes: CareAPI, ProfileService, HealthService, MedicationService, JsonStore, NotificationAdapter.
+Funções: F01, F02, F04 e F05.
+
+Segurança e monitorização
+Partes: EventAPI, FallService, SafetyService, VitalsService, DeviceAdapters, JsonStore, NotificationAdapter.
+Funções: F03, F06 e F08.
+
+Integração e infraestrutura
+Partes: EmergencyAPI, EmergencyService, DataMinimizer, EmergencyAdapter, JsonStore, ExternalService.
+Função: F11. Partilha mínima: nome, condições e localização.
+
+Deployment
+Dispositivo do utilizador: Browser com interface React.
+Servidor local: Vite, Express e JsonStore.
+Dispositivos físicos: Wearable, dispensador, sensores e atuadores através de adaptadores simulados.
+Serviço externo: EmergencyAdapter com comunicação simulada no protótipo.
+
+Padrões
+Camadas: separação entre apresentação, API, domínio e infraestrutura.
+MVC na apresentação: vistas React, controladores HTTP e modelo de estado.
+Repository: JsonStore concentra persistência e escrita atómica.
+Adapter: isola wearable, dispensador, sensores, notificações e serviço externo.

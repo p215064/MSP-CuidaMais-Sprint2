@@ -1,0 +1,28 @@
+{
+  "scope": "API local, operações síncronas, sem dispositivos nem serviços externos",
+  "measurements": {
+    "fallAlert": {
+      "samples": 30,
+      "medianMs": 4.74,
+      "p95Ms": 5.96,
+      "maxMs": 6.14
+    },
+    "bloodPressureReading": {
+      "samples": 60,
+      "medianMs": 4.83,
+      "p95Ms": 9.18,
+      "maxMs": 86.93
+    },
+    "vitalReading": {
+      "samples": 60,
+      "medianMs": 4.92,
+      "p95Ms": 5.63,
+      "maxMs": 8.11
+    }
+  },
+  "targetCheck": {
+    "fallAlertUnder2000Ms": true,
+    "bloodPressureUnder1000Ms": true,
+    "vitalReadingUnder1000Ms": true
+  }
+}

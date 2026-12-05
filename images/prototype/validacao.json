@@ -1,0 +1,21 @@
+{
+  "result": "approved",
+  "flows": [
+    "Página inicial",
+    "F01 Perfil do idoso",
+    "F02 Contactos familiares",
+    "F04 Tensão arterial",
+    "F03 Deteção e resolução de queda",
+    "F05 Medicação, recolha e omissão",
+    "F06 Segurança com gás e fumo",
+    "F08 Sinais vitais e anomalia",
+    "F11 Emergência e reconciliação",
+    "Configurações Casa e Instituição",
+    "Versão móvel sem overflow e alvos adequados"
+  ],
+  "consoleErrors": [],
+  "notFound": [],
+  "screenshots": 12,
+  "viewportDesktop": "1440x1000",
+  "viewportMobile": "390x844"
+}

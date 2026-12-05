@@ -71,3 +71,64 @@ test('deteta queda, notifica contactos e resolve sem duplicar alerta ativo', asy
   assert.equal(resolved.body.status, 'false_alarm');
   await close();
 });
+
+
+test('alterna entre as duas configurações da linha de produto', async () => {
+  const { base, close } = await fixture();
+  const home = await call(base, '/api/configuration', 'PUT', { configuration: 'home' });
+  assert.equal(home.status, 200);
+  assert.equal(home.body.configuration, 'home');
+  const institution = await call(base, '/api/configuration', 'PUT', { configuration: 'institution' });
+  assert.equal(institution.body.configuration, 'institution');
+  assert.equal((await call(base, '/api/configuration', 'PUT', { configuration: 'invalid' })).status, 400);
+  await close();
+});
+
+test('liberta medicação, regista recolha e impede dose duplicada', async () => {
+  const { base, close } = await fixture();
+  const medication = await call(base, '/api/medications', 'POST', { name: 'Vitamina D', dose: '1000 UI', schedule: '09:00', stock: 2 });
+  assert.equal(medication.status, 201);
+  const dispense = await call(base, `/api/medications/${medication.body.id}/dispense`, 'POST', {});
+  assert.equal(dispense.status, 201);
+  assert.equal((await call(base, `/api/medications/${medication.body.id}/dispense`, 'POST', {})).status, 409);
+  const resolved = await call(base, `/api/dispenses/${dispense.body.id}/resolve`, 'POST', { outcome: 'taken' });
+  assert.equal(resolved.body.status, 'taken');
+  await close();
+});
+
+test('deteta risco doméstico, fecha válvula e desliga fogão', async () => {
+  const { base, close } = await fixture();
+  const incident = await call(base, '/api/safety/simulate', 'POST', { type: 'gas' });
+  assert.equal(incident.status, 201);
+  let state = await call(base, '/api/state');
+  assert.equal(state.body.safety.gasValveOpen, false);
+  assert.equal(state.body.safety.stoveOn, false);
+  const resolved = await call(base, `/api/safety/${incident.body.id}/resolve`, 'POST', {});
+  assert.equal(resolved.body.status, 'resolved');
+  state = await call(base, '/api/state');
+  assert.equal(state.body.safety.sensors.gasPpm, 0);
+  await close();
+});
+
+test('regista sinais vitais e assinala anomalia', async () => {
+  const { base, close } = await fixture();
+  const normal = await call(base, '/api/vitals', 'POST', { heartRate: 74, oxygen: 98, temperature: 36.6 });
+  assert.equal(normal.body.anomaly, false);
+  const anomaly = await call(base, '/api/vitals', 'POST', { heartRate: 128, oxygen: 89, temperature: 38.2 });
+  assert.equal(anomaly.body.anomaly, true);
+  assert.equal((await call(base, '/api/vitals', 'POST', { heartRate: 999, oxygen: 98, temperature: 36.5 })).status, 400);
+  await close();
+});
+
+test('partilha dados mínimos com consentimento e reconcilia resposta externa', async () => {
+  const { base, close } = await fixture();
+  const denied = await call(base, '/api/emergencies', 'POST', { reason: 'Queda confirmada', consent: false });
+  assert.equal(denied.status, 400);
+  const emergency = await call(base, '/api/emergencies', 'POST', { reason: 'Queda confirmada', consent: true });
+  assert.equal(emergency.status, 201);
+  assert.ok(emergency.body.reference.startsWith('EMS-'));
+  assert.deepEqual(Object.keys(emergency.body.sharedData), ['name', 'conditions', 'location']);
+  const acknowledged = await call(base, `/api/emergencies/${emergency.body.id}/acknowledge`, 'POST', {});
+  assert.equal(acknowledged.body.status, 'acknowledged');
+  await close();
+});

@@ -1,13 +1,39 @@
-# Entrega: Sprint 1 | Cuida+
+# Entrega do Sprint 2 | Cuida+
+
+Autor: Rodrigo Alexandre Vitória Mira
+
+Número de estudante: 79432
+
+Modalidade: trabalho individual
+
+Unidade curricular: Modelação e Simulação de Processos
+
+Repositório indicado para a entrega: https://github.com/p215064/MSP-CuidaMais-Sprint2
 
 ## Conteúdo
 
-- `MSP_Sprint1_CuidaMais.pdf`: relatório de 27 páginas com modelos, decisões, planeamento e capturas.
-- `prototype/`: interface React/TypeScript e servidor Express, com dados fictícios e testes.
-- `models/bpmn/`: fonte BPMN 2.0 com processo principal e 12 subprocessos.
-- `models/sysml/`: fonte SysML v2 com 12 requisitos funcionais e 4 não funcionais.
-- `images/`: Gantt, burndown, diagramas e capturas.
-- `scripts/`: geração reproduzível dos diagramas e do relatório.
+| Pasta ou ficheiro | Conteúdo |
+| --- | --- |
+| `MSP_Sprint2_CuidaMais.pdf` | Relatório final com 33 páginas |
+| `prototype/` | Interface React e TypeScript, API Express, persistência local e testes |
+| `models/architecture/` | Catálogo e rastreabilidade da arquitetura |
+| `models/spl/` | Modelo de variabilidade com 14 funcionalidades |
+| `models/sysml/` | Requisitos do Sprint 1 revistos e requisitos do Sprint 2 |
+| `models/bpmn/` | Processo principal e subprocessos revistos |
+| `images/` | Diagramas, planeamento, capturas reais e resultados de validação |
+| `scripts/` | Geração reproduzível dos modelos e do planeamento |
+| `report/` | Documento de origem do relatório |
+| `repository.txt` | Endereço do repositório de entrega |
+
+O incremento implementa F01 a F06, F08 e F11. A configuração Casa contém seis funcionalidades e a configuração Instituição contém oito. F07, F09, F10, F12, F13 e F14 estão modeladas, mas não implementadas.
+
+## Verificação final
+
+Foram executados com sucesso 10 testes automáticos da API, ESLint, compilação TypeScript e Vite, e auditoria npm das dependências de produção. A auditoria encontrou zero vulnerabilidades conhecidas.
+
+A execução no navegador percorreu os oito fluxos, as duas configurações e a versão móvel. Foram obtidas 12 capturas reais, sem erros de consola nem respostas 404. Os resultados estão em `images/prototype/validacao.json`.
+
+A medição da API local está em `images/prototype/desempenho.json`. Os valores não incluem dispositivos nem serviços externos.
 
 ## Executar o protótipo
 
@@ -18,15 +44,27 @@ npm install
 npm run dev -- --host 0.0.0.0 --port 3000
 ```
 
-Abrir `http://localhost:3000`. A interface e a API são iniciadas pelo mesmo comando.
+Abrir `http://localhost:3000`.
 
-Validações já executadas com sucesso: 5 testes da API, ESLint, compilação TypeScript/Vite, quatro fluxos no navegador e captura móvel. As dependências de produção apresentam 0 vulnerabilidades conhecidas na auditoria npm final.
+Para repetir as verificações:
 
-## Antes de submeter no Moodle
+```bash
+npm test
+npm run lint
+npm run build
+npm audit --omit=dev
+```
 
-1. Identificação preenchida: Rodrigo Alexandre Vitória Mira, número 79432.
-2. Repositório GitHub: https://github.com/p215064/MSP-CuidaMais-Sprint1
-3. O URL está inserido na capa e na última página do PDF. Para regenerar depois de alterar `repository.txt`, executar `python scripts/generate_report.py` num ambiente Python com ReportLab e Pillow.
-4. Confirmar que o repositório público contém as pastas `images`, `models` e `prototype`, e submeter o PDF juntamente com o URL no Moodle.
+As instruções para capturas, desempenho, configurações e API estão em `prototype/README.md`.
 
-O trabalho está identificado como **individual**: o autor acumula os papéis de Scrum Master, Quality Controller e Team Member, sem membros fictícios nem rotação entre pessoas. A identificação e o URL do repositório estão preenchidos.
+## Submeter no Moodle
+
+1. Abrir `MSP_Sprint2_CuidaMais.pdf` e confirmar o nome, o número 79432 e as 33 páginas.
+2. Confirmar que o repositório indicado está público e que contém o relatório, o código, os modelos e as imagens.
+3. No campo de submissão do Moodle, anexar o PDF.
+4. No campo de texto, colar apenas o endereço `https://github.com/p215064/MSP-CuidaMais-Sprint2`, se for esse o formato pedido no enunciado.
+5. Guardar o comprovativo ou a confirmação apresentada pelo Moodle depois da submissão.
+
+O ZIP serve para conservar e transportar o projeto completo. Não substitui o PDF nem o endereço público quando estes são os dois elementos pedidos pelo Moodle.
+
+Os dispositivos, as notificações e o serviço de emergência são simulações identificadas no relatório e na interface. Os dados utilizados são fictícios.

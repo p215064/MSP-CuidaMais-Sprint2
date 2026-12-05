@@ -6,6 +6,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultFile = path.join(dirname, 'data', 'db.json');
 
 export const initialState = () => ({
+  configuration: 'institution',
   elder: {
     id: 'elder-1', name: 'Maria Silva', birthDate: '1946-05-12',
     phone: '912 345 678', address: 'Rua das Flores, 12, Porto',
@@ -18,10 +19,24 @@ export const initialState = () => ({
   readings: [
     { id: 'reading-1', systolic: 128, diastolic: 78, pulse: 72, measuredAt: '2026-10-25T08:30:00.000Z' },
     { id: 'reading-2', systolic: 135, diastolic: 82, pulse: 75, measuredAt: '2026-10-24T18:15:00.000Z' },
-    { id: 'reading-3', systolic: 131, diastolic: 80, pulse: 70, measuredAt: '2026-10-24T08:20:00.000Z' },
-    { id: 'reading-4', systolic: 126, diastolic: 77, pulse: 69, measuredAt: '2026-10-23T08:10:00.000Z' }
+    { id: 'reading-3', systolic: 131, diastolic: 80, pulse: 70, measuredAt: '2026-10-24T08:20:00.000Z' }
   ],
-  falls: []
+  falls: [],
+  medications: [
+    { id: 'med-1', name: 'Lisinopril', dose: '10 mg', schedule: '08:00', stock: 12, active: true },
+    { id: 'med-2', name: 'Metformina', dose: '500 mg', schedule: '12:30', stock: 20, active: true }
+  ],
+  dispenses: [],
+  safety: {
+    gasValveOpen: true,
+    stoveOn: true,
+    sensors: { gasPpm: 0, smokeLevel: 0 },
+    incidents: []
+  },
+  vitals: [
+    { id: 'vital-1', heartRate: 72, oxygen: 97, temperature: 36.5, measuredAt: '2026-12-05T08:30:00.000Z', anomaly: false }
+  ],
+  emergencies: []
 });
 
 export class Store {
@@ -32,7 +47,9 @@ export class Store {
 
   async init() {
     try {
-      this.state = JSON.parse(await fs.readFile(this.file, 'utf8'));
+      const saved = JSON.parse(await fs.readFile(this.file, 'utf8'));
+      const base = initialState();
+      this.state = { ...base, ...saved, safety: { ...base.safety, ...saved.safety } };
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
       await this.save();

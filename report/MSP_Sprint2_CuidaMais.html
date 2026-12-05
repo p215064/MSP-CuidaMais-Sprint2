@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuida+ Sprint 2 | Rodrigo Mira 79432</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @top-left { content: "Cuida+ | MSP | Sprint 2"; color: #637c78; font-size: 8pt; }
+    @bottom-right { content: counter(page); color: #637c78; font-size: 8pt; }
+  }
+  @page :first { margin: 0; @top-left { content: none; } @bottom-right { content: none; } }
+  @page cover { @top-left { content: none; } @bottom-right { content: none; } }
+  @page toc { @top-left { content: none; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; color: #263c3a; font-size: 10.5pt; line-height: 1.52; text-align: justify; text-align-last: left; string-set: doctitle ""; }
+  .cover { page: cover; width: 210mm; height: 297mm; margin: 0; position: relative; overflow: hidden; page-break-after: always; background: #f7faf9; }
+  .cover:before { content: ""; position: absolute; left: 0; top: 0; width: 18mm; height: 297mm; background: #193b3b; }
+  .cover:after { content: ""; position: absolute; left: 18mm; top: 0; width: 3mm; height: 297mm; background: #147d72; }
+  .cover-content { position: absolute; left: 42mm; right: 20mm; top: 42mm; }
+  .cover-kicker { font-family: Arial, sans-serif; color: #147d72; letter-spacing: 2px; font-size: 10pt; font-weight: 700; text-transform: uppercase; }
+  .cover h1 { font-family: Arial, sans-serif; font-size: 35pt; line-height: 1.1; color: #193b3b; margin: 16mm 0 5mm; }
+  .cover h2 { font-family: Arial, sans-serif; font-size: 17pt; line-height: 1.35; color: #45625f; font-weight: 500; margin: 0 0 22mm; }
+  .cover-rule { width: 32mm; border-top: 2px solid #147d72; margin: 0 0 10mm; }
+  .cover-meta { font-size: 11pt; line-height: 1.8; }
+  .cover-meta strong { color: #193b3b; }
+  .cover-repo { margin-top: 15mm; font-family: Arial, sans-serif; font-size: 9pt; color: #45625f; overflow-wrap: anywhere; }
+  .toc-page { page: toc; page-break-after: always; }
+  h1 { font-family: Arial, sans-serif; font-size: 20pt; line-height: 1.25; color: #193b3b; border-bottom: 1px solid #9fb8b2; padding-bottom: 3mm; margin: 0 0 6mm; page-break-after: avoid; string-set: doctitle content(); }
+  h2 { font-family: Arial, sans-serif; font-size: 14pt; line-height: 1.3; color: #147d72; margin: 7mm 0 3mm; page-break-after: avoid; }
+  h3 { font-family: Arial, sans-serif; font-size: 11pt; color: #193b3b; margin: 5mm 0 2mm; page-break-after: avoid; }
+  p { margin: 0 0 3.2mm; orphans: 2; widows: 2; }
+  ul { margin: 2mm 0 4mm 6mm; padding-left: 4mm; }
+  li { margin-bottom: 1.7mm; }
+  .page-break { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+  .lead { font-size: 11.5pt; color: #314f4b; }
+  .note { border-left: 3px solid #147d72; padding: 2.5mm 4mm; margin: 5mm 0; background: #f3f8f6; page-break-inside: avoid; }
+  .warning { border-left-color: #b94e49; background: #fff7f5; }
+  .small { font-size: 9pt; color: #526b67; }
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li { border-bottom: 1px dotted #9fb8b2; margin: 0; padding: 2.2mm 0; }
+  .toc a { color: #263c3a; text-decoration: none; display: block; }
+  .toc a::after { content: target-counter(attr(href url), page); float: right; color: #147d72; }
+  table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 4mm 0 5mm; font-family: Arial, sans-serif; font-size: 8.3pt; line-height: 1.35; }
+  caption { text-align: left; font-weight: bold; color: #193b3b; margin-bottom: 2mm; }
+  caption::before { content: attr(data-label) "  "; font-weight: bold; }
+  thead { display: table-header-group; }
+  th { text-align: left; color: #193b3b; border-top: 1.4px solid #193b3b; border-bottom: 0.8px solid #193b3b; padding: 2.2mm 1.6mm; }
+  td { border-bottom: 0.4px solid #d8e3e0; padding: 2.1mm 1.6mm; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 1.2px solid #193b3b; }
+  tr { page-break-inside: avoid; }
+  figure { margin: 4mm auto 5mm; max-width: 100%; text-align: center; page-break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 218mm; width: auto; height: auto; margin: 0 auto; object-fit: contain; }
+  figure.compact img { max-height: 105mm; }
+  figure.medium img { max-height: 150mm; }
+  figure.screenshot img { max-height: 178mm; border: 1px solid #d8e3e0; }
+  figcaption { font-size: 8.5pt; color: #637c78; margin-top: 2.5mm; text-align: center; }
+  figcaption::before { content: attr(data-label) "  "; font-weight: bold; }
+  .two-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+  .two-figures figure img { max-height: 115mm; }
+  code, pre { font-family: "Courier New", monospace; font-size: 8.5pt; }
+  code { word-break: break-word; }
+  pre { max-width: 100%; white-space: pre-wrap; word-wrap: break-word; background: #f5f5f5; padding: 3mm; border-left: 2px solid #9fb8b2; }
+  a { color: #147d72; overflow-wrap: anywhere; }
+  .dense table { font-size: 7.8pt; }
+  .dense td, .dense th { padding: 1.4mm; }
+  .dense h2 { margin: 4mm 0 2mm; }
+  .dense p { margin-bottom: 2mm; }
+  .dense pre { margin: 2mm 0; padding: 2mm; }
+  .signature { margin-top: 12mm; border-top: 1px solid #9fb8b2; padding-top: 4mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="cover-content">
+    <div class="cover-kicker">Modelação e Simulação de Processos</div>
+    <h1>Cuida+</h1>
+    <h2>Sistema ciber-físico de apoio a idosos<br>Relatório do segundo sprint</h2>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">
+      <strong>Trabalho individual</strong><br>
+      Rodrigo Alexandre Vitória Mira<br>
+      Número de estudante 79432<br><br>
+      Período de execução: 30 de novembro a 5 de dezembro de 2026<br>
+      Data de entrega: 6 de dezembro de 2026
+    </div>
+    <div class="cover-repo">
+      Repositório de entrega<br>
+      https://github.com/p215064/MSP-CuidaMais-Sprint2
+    </div>
+  </div>
+</section>
+
+<section class="toc-page">
+  <h1>Conteúdo</h1>
+  <ul class="toc">
+    <li><a href="#sec1">1. Âmbito e revisão do Sprint 1</a></li>
+    <li><a href="#sec2">2. Organização e planeamento individual</a></li>
+    <li><a href="#sec3">3. Arquitetura do sistema</a></li>
+    <li><a href="#sec4">4. Requisitos não funcionais e padrões</a></li>
+    <li><a href="#sec5">5. Vista de processo</a></li>
+    <li><a href="#sec6">6. Modelo de variabilidade SPL</a></li>
+    <li><a href="#sec7">7. Protótipo e validação</a></li>
+    <li><a href="#sec8">8. Rastreabilidade e instruções</a></li>
+    <li><a href="#sec9">9. Conclusão</a></li>
+  </ul>
+  <h2>Elementos entregues</h2>
+  <p>Este relatório apresenta dez diagramas de arquitetura, quatro diagramas de sequência, um modelo de variabilidade com 14 funcionalidades, duas configurações, planeamento atualizado e evidências do protótipo.</p>
+  <p>O código inclui interface, API, persistência local, testes automáticos, testes de navegador e uma medição de desempenho. As imagens dos modelos são exportações editáveis através dos scripts incluídos. As capturas do protótipo foram obtidas com a aplicação em execução.</p>
+  <div class="note"><strong>Leitura dos limites:</strong> quando um dispositivo, uma notificação ou um serviço externo é simulado, esse limite é indicado no texto e no próprio diagrama.</div>
+</section>
+
+<section id="sec1">
+  <h1>1. Âmbito e revisão do Sprint 1</h1>
+  <p class="lead">Neste sprint mantive as quatro funcionalidades básicas e acrescentei F05, F06, F08 e F11. O incremento passou a incluir oito funcionalidades, com arquitetura, protótipo e configurações de uma linha de produto.</p>
+  <table>
+    <caption data-label="Tabela 1">Âmbito implementado</caption>
+    <thead><tr><th>Origem</th><th>Funcionalidades</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Quatro básicas</td><td>F01 conta, F02 contactos, F03 quedas e F04 tensão arterial</td><td>Revistas e mantidas</td></tr>
+      <tr><td>Três existentes</td><td>F05 medicação, F06 segurança doméstica e F08 sinais vitais</td><td>Implementadas</td></tr>
+      <tr><td>Uma nova integração</td><td>F11 comunicação com serviço de emergência</td><td>Implementada com adaptador simulado</td></tr>
+    </tbody>
+  </table>
+  <h2>1.1 Correções e melhorias da primeira parte</h2>
+  <p>Revisei os identificadores dos requisitos e mantive a correspondência direta entre F01 e RF01, até F12 e RF12. Também separei com maior clareza as metas do sistema final das evidências que podem ser demonstradas num protótipo local.</p>
+  <ul>
+    <li>Uniformizei a ordem dos requisitos não funcionais e a sua utilização no relatório.</li>
+    <li>Completei a rastreabilidade entre funcionalidades, controlos, domínio, sequências e testes.</li>
+    <li>Expliquei melhor os limites das integrações, sem apresentar simulações como dispositivos reais.</li>
+    <li>Actualizei a descrição de F05 para incluir stock, dose pendente, recolha e omissão.</li>
+    <li>Em F11, limitei a partilha a nome, condições e localização, sempre com consentimento.</li>
+  </ul>
+  <h2>1.2 Decisões de implementação</h2>
+  <p>Mantive React, TypeScript, Vite, Express e persistência JSON. Esta escolha permite continuar o trabalho anterior e concentrar o esforço nas novas regras e nos modelos. O ficheiro de dados é suficiente para demonstrar os fluxos, mas não substitui uma base de dados num sistema com vários utilizadores.</p>
+  <div class="note">O protótipo valida regras e interações académicas. Não é um dispositivo médico, não faz diagnósticos e não substitui o contacto com o 112.</div>
+</section>
+
+<section id="sec2" class="page-break">
+  <h1>2. Organização e planeamento individual</h1>
+  <p>Embora o enunciado preveja equipas de quatro pessoas, realizei o projeto individualmente. Acumulei os papéis de Scrum Master, Quality Controller e Team Member. Não houve rotação de papéis nem atribuição de tarefas a membros fictícios.</p>
+  <table>
+    <caption data-label="Tabela 2">Tarefas, dependências e esforço</caption>
+    <thead><tr><th>ID</th><th>Tarefa</th><th>Dependências</th><th>Horas</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>T01</td><td>Rever Sprint 1 e rastreabilidade</td><td>Nenhuma</td><td>4</td><td>Concluída</td></tr>
+      <tr><td>T02</td><td>Confirmar âmbito e RNFs</td><td>T01</td><td>3</td><td>Concluída</td></tr>
+      <tr><td>T03</td><td>Contexto, casos de uso e vista lógica</td><td>T02</td><td>8</td><td>Concluída</td></tr>
+      <tr><td>T04</td><td>Diagramas de sequência</td><td>T03</td><td>6</td><td>Concluída</td></tr>
+      <tr><td>T05</td><td>Desenvolvimento e deployment</td><td>T03</td><td>7</td><td>Concluída</td></tr>
+      <tr><td>T06</td><td>Justificar RNFs e padrões</td><td>T03, T05</td><td>3</td><td>Concluída</td></tr>
+      <tr><td>T07</td><td>Implementar API das quatro novas funções</td><td>T02</td><td>8</td><td>Concluída</td></tr>
+      <tr><td>T08</td><td>Integrar interface e configurações</td><td>T07</td><td>8</td><td>Concluída</td></tr>
+      <tr><td>T09</td><td>Testar fluxos e capturar protótipo</td><td>T07, T08</td><td>4</td><td>Concluída</td></tr>
+      <tr><td>T10</td><td>Modelo SPL e duas configurações</td><td>T02</td><td>4</td><td>Concluída</td></tr>
+      <tr><td>T11</td><td>Actualizar gráficos, relatório e entrega</td><td>Todas</td><td>5</td><td>Concluída</td></tr>
+    </tbody>
+  </table>
+  <p>O planeamento totaliza 60 horas de trabalho individual. As dependências permitiram desenvolver a API enquanto a arquitetura era preparada, mantendo os testes depois da integração da interface.</p>
+  <figure class="compact"><img src="../images/planning/gantt-sprint-2.png" alt="Diagrama de Gantt do Sprint 2"><figcaption data-label="Figura 1">Calendarização actualizada das tarefas.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>2.1 Acompanhamento do trabalho</h1>
+  <figure class="medium"><img src="../images/planning/burndown-sprint-2.png" alt="Burndown do Sprint 2"><figcaption data-label="Figura 2">Burndown do trabalho individual, com 60 horas planeadas.</figcaption></figure>
+  <table>
+    <caption data-label="Tabela 3">Registo de acompanhamento</caption>
+    <thead><tr><th>Marco</th><th>Trabalho restante</th><th>Comentário</th></tr></thead>
+    <tbody>
+      <tr><td>Início</td><td>60 h</td><td>Âmbito e tarefas organizados.</td></tr>
+      <tr><td>30 de novembro</td><td>56 h</td><td>Revisão inicial concluída.</td></tr>
+      <tr><td>1 de dezembro</td><td>47 h</td><td>Primeiras decisões de arquitetura e API.</td></tr>
+      <tr><td>2 de dezembro</td><td>35 h</td><td>Sequências e regras principais.</td></tr>
+      <tr><td>3 de dezembro</td><td>25 h</td><td>Integração das novas páginas.</td></tr>
+      <tr><td>4 de dezembro</td><td>12 h</td><td>Testes, SPL e revisão dos modelos.</td></tr>
+      <tr><td>5 de dezembro</td><td>0 h</td><td>Relatório e pacote de entrega preparados.</td></tr>
+    </tbody>
+  </table>
+  <p>Considero uma tarefa concluída apenas quando o resultado está guardado, revisto e associado à respectiva evidência. No caso do protótipo, essa evidência inclui testes automáticos, compilação e execução no navegador.</p>
+</section>
+
+<section id="sec3" class="page-break">
+  <h1>3. Arquitetura do sistema</h1>
+  <p>A arquitetura foi organizada nas vistas de contexto, casos de uso, lógica, desenvolvimento e deployment. Esta separação ajuda a responder a perguntas diferentes: quem usa o sistema, como se divide o domínio, como se ligam as partes e onde são executadas.</p>
+  <h2>3.1 Contexto</h2>
+  <p>O Cuida+ aparece como uma caixa negra. O idoso, a família, os profissionais, os dispositivos e o serviço de emergência comunicam através das fronteiras identificadas.</p>
+  <figure><img src="../images/architecture/01-contexto-bdd.png" alt="BDD de contexto"><figcaption data-label="Figura 3">BDD de contexto com atores e sistemas externos.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.2 Vista de casos de uso</h1>
+  <p>Os oito casos de uso correspondem às oito funcionalidades implementadas. Os dispositivos participam na deteção de quedas, medicação, segurança e sinais vitais. O serviço externo participa apenas em F11.</p>
+  <figure><img src="../images/architecture/02-casos-uso.png" alt="Casos de uso das oito funcionalidades"><figcaption data-label="Figura 4">Casos de uso do incremento do Sprint 2.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.3 Vista lógica</h1>
+  <p>Para cada funcionalidade identifiquei objetos de interface, controlo e domínio. A interface recebe a ação, o controlo valida o pedido HTTP e o domínio guarda as regras e o estado. O JsonStore fornece a persistência partilhada.</p>
+  <p>Esta organização evita colocar regras como classificação da tensão, verificação de stock ou minimização de dados diretamente nas páginas React.</p>
+  <figure><img src="../images/architecture/03-vista-logica.png" alt="Vista lógica"><figcaption data-label="Figura 5">Decomposição lógica das oito funcionalidades.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.4 Vista de desenvolvimento</h1>
+  <p>Agrupei as partes em quatro subsistemas. Interface e acesso trata da apresentação e configuração. Acompanhamento reúne F01, F02, F04 e F05. Segurança e monitorização reúne F03, F06 e F08. Integração e infraestrutura contém F11, notificações e persistência.</p>
+  <figure><img src="../images/architecture/04-subsistemas-bdd.png" alt="BDD de subsistemas"><figcaption data-label="Figura 6">BDD da organização em subsistemas.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.5 IBD de Interface e acesso</h1>
+  <p>A interface usa um cliente HTTP único para comunicar com a API. A configuração activa determina se F08 e F11 aparecem na navegação. Nenhuma página escreve diretamente no ficheiro de dados.</p>
+  <figure><img src="../images/architecture/05-ibd-interface.png" alt="IBD de interface"><figcaption data-label="Figura 7">Partes e ligações do subsistema Interface e acesso.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.6 IBD de Acompanhamento</h1>
+  <p>Os serviços de perfil, saúde e medicação partilham o repositório local. A omissão de medicação usa também o adaptador de notificação. O stock é descontado quando a dose é libertada e uma dose pendente não pode ser duplicada.</p>
+  <figure><img src="../images/architecture/06-ibd-acompanhamento.png" alt="IBD de acompanhamento"><figcaption data-label="Figura 8">Partes e ligações do subsistema Acompanhamento.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.7 IBD de Segurança e monitorização</h1>
+  <p>Os eventos chegam através da API e são encaminhados para quedas, segurança doméstica ou sinais vitais. Cada serviço regista o seu estado. Quedas e riscos domésticos usam notificações simuladas.</p>
+  <figure><img src="../images/architecture/07-ibd-seguranca.png" alt="IBD de segurança"><figcaption data-label="Figura 9">Partes e ligações do subsistema Segurança e monitorização.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.8 IBD de Integração e infraestrutura</h1>
+  <p>O serviço de emergência valida o consentimento antes de selecionar os dados. O DataMinimizer limita a informação partilhada. O adaptador guarda a referência e permite associar a resposta externa ao mesmo pedido.</p>
+  <figure><img src="../images/architecture/08-ibd-integracao.png" alt="IBD de integração"><figcaption data-label="Figura 10">Partes e ligações do subsistema Integração e infraestrutura.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.9 Deployment e alocação</h1>
+  <p>A interface é executada no browser. A API e a persistência ficam no servidor local. Os dispositivos físicos e o serviço externo aparecem como máquinas separadas, ligadas por adaptadores.</p>
+  <figure><img src="../images/architecture/09-deployment-bdd.png" alt="BDD de deployment"><figcaption data-label="Figura 11">Alocação dos subsistemas a dispositivos e servidores.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>3.10 Ligações entre máquinas</h1>
+  <p>Entre o browser e o servidor local usa se HTTP com JSON. A API lê e escreve o ficheiro local. As ligações tracejadas para dispositivos e emergência indicam fronteiras simuladas no protótipo.</p>
+  <figure><img src="../images/architecture/10-deployment-ibd.png" alt="IBD de deployment"><figcaption data-label="Figura 12">IBD das máquinas e protocolos de comunicação.</figcaption></figure>
+</section>
+
+<section id="sec4" class="page-break">
+  <h1>4. Requisitos não funcionais e padrões</h1>
+  <p>Os três RNFs escolhidos no Sprint 1 foram segurança e privacidade, disponibilidade e recuperação, e desempenho em tempo real. A arquitetura responde a estes requisitos, mas o protótipo não demonstra todas as metas de produção.</p>
+  <table>
+    <caption data-label="Tabela 4">Justificação dos RNFs</caption>
+    <thead><tr><th>Requisito</th><th>Decisões arquiteturais</th><th>Evidência e limite</th></tr></thead>
+    <tbody>
+      <tr><td>RNF01 Segurança e privacidade</td><td>Consentimento obrigatório, minimização de dados, validação na API, límite de 100 KB no pedido JSON e cabeçalho nosniff.</td><td>O teste de F11 confirma a partilha mínima. Autenticação, cifragem em repouso e HTTPS ficam para produção.</td></tr>
+      <tr><td>RNF02 Disponibilidade e recuperação</td><td>Processamento local, ausência de dependência externa nos alertas e escrita atómica com ficheiro temporário e renomeação.</td><td>As operações continuam locais quando o serviço externo não existe. A meta de 99,5 por cento e a recuperação automática não foram medidas.</td></tr>
+      <tr><td>RNF04 Desempenho em tempo real</td><td>Serviços síncronos, adaptadores locais e ausência de chamadas externas no caminho crítico.</td><td>Foram medidos 5,96 ms no p95 do alerta de queda e 9,18 ms no p95 do registo de tensão. Os valores aplicam se apenas à API local.</td></tr>
+    </tbody>
+  </table>
+  <p>A leitura de sinais vitais apresentou 5,63 ms no p95. O alerta usou 30 amostras e cada tipo de medição usou 60. Estes resultados ficam abaixo das metas de 2 segundos e 1 segundo, mas não representam uma rede real nem um dispositivo físico.</p>
+  <h2>4.1 Padrões utilizados</h2>
+  <table>
+    <caption data-label="Tabela 5">Padrões arquiteturais</caption>
+    <thead><tr><th>Padrão</th><th>Aplicação</th><th>Justificação</th></tr></thead>
+    <tbody>
+      <tr><td>Camadas</td><td>React, API Express, serviços de domínio e infraestrutura.</td><td>Separa apresentação, regras e persistência, facilitando testes e alterações.</td></tr>
+      <tr><td>MVC na apresentação</td><td>Vistas React, controladores HTTP e estado tipado.</td><td>Evita concentrar validação e regras nos formulários.</td></tr>
+      <tr><td>Repository</td><td>JsonStore com leitura, estado e escrita atómica.</td><td>Centraliza a persistência e permite substituir JSON por uma base de dados.</td></tr>
+      <tr><td>Adapter</td><td>Wearable, dispensador, sensores, notificações e emergência.</td><td>Isola fornecedores e permite usar simulações sem alterar o domínio.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Relação entre padrões e RNFs:</strong> Adapter reduz a dependência de serviços externos, Repository protege a escrita local e as camadas permitem aplicar validações de segurança num único ponto.</div>
+</section>
+
+<section id="sec5" class="page-break">
+  <h1>5. Vista de processo</h1>
+  <p>Os diagramas de sequência detalham apenas as três funcionalidades existentes escolhidas e a nova integração, tal como pedido no enunciado.</p>
+  <h2>5.1 Sequência de F05</h2>
+  <p>A libertação começa com a validação do stock e da existência de uma dose pendente. Depois da confirmação do utilizador, a dose fica recolhida ou omitida. Só a omissão gera avisos familiares.</p>
+  <figure><img src="../images/sequences/01-f05-medicacao.png" alt="Sequência F05"><figcaption data-label="Figura 13">Sequência da gestão de medicação.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>5.2 Sequência de F06</h1>
+  <p>O evento de gás ou fumo desencadeia as ações de segurança antes da confirmação do cuidador. A resolução só deve ocorrer depois de verificar o local.</p>
+  <figure><img src="../images/sequences/02-f06-seguranca.png" alt="Sequência F06"><figcaption data-label="Figura 14">Sequência da prevenção de acidentes domésticos.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>5.3 Sequência de F08</h1>
+  <p>A leitura é validada e comparada com os limites definidos. O painel mostra o resultado e o histórico. Uma anomalia fica assinalada, sem criar automaticamente um pedido de emergência.</p>
+  <figure><img src="../images/sequences/03-f08-sinais-vitais.png" alt="Sequência F08"><figcaption data-label="Figura 15">Sequência da monitorização de sinais vitais.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>5.4 Sequência de F11</h1>
+  <p>O consentimento é verificado antes da partilha. O adaptador devolve uma referência, que permite reconciliar a confirmação externa com o pedido original. Contactos, notas e histórico de medições ficam fora da partilha.</p>
+  <figure><img src="../images/sequences/04-f11-emergencia.png" alt="Sequência F11"><figcaption data-label="Figura 16">Sequência da integração com o serviço de emergência.</figcaption></figure>
+</section>
+
+<section id="sec6" class="page-break">
+  <h1>6. Modelo de variabilidade SPL</h1>
+  <p>O modelo parte das 12 funcionalidades identificadas no Sprint 1 e acrescenta F13, lembretes de consultas, e F14, relatórios de bem-estar. F01 a F04 formam o núcleo obrigatório. As restantes são opções que permitem criar aplicações diferentes sobre a mesma base.</p>
+  <p>Foram definidas três restrições: F11 requer F01 porque precisa dos dados do idoso, F12 requer F05 porque depende do plano de medicação e F14 requer F04 porque utiliza o histórico de tensão.</p>
+  <figure><img src="../images/spl/01-feature-model.png" alt="Modelo de funcionalidades SPL"><figcaption data-label="Figura 17">Modelo de variabilidade com 14 funcionalidades.</figcaption></figure>
+  <div class="note">F07, F09, F10, F12, F13 e F14 fazem parte da linha de produto modelada, mas não do protótipo deste sprint. Esta distinção evita confundir uma opção prevista com uma função já desenvolvida.</div>
+</section>
+
+<section class="page-break">
+  <h1>6.1 Configuração Cuida+ Casa</h1>
+  <p>A configuração Casa destina se ao acompanhamento familiar. Inclui o núcleo, medicação e segurança doméstica, totalizando seis funcionalidades. Não activa sinais vitais nem integração com emergência.</p>
+  <figure class="medium"><img src="../images/spl/02-configuracao-casa.png" alt="Configuração Casa"><figcaption data-label="Figura 18">Seleção da aplicação Cuida+ Casa.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>6.2 Configuração Cuida+ Instituição</h1>
+  <p>A configuração Instituição inclui as seis funções da configuração Casa e acrescenta F08 e F11. Assim, reúne as oito funcionalidades implementadas no protótipo.</p>
+  <figure class="medium"><img src="../images/spl/03-configuracao-instituição.png" alt="Configuração Instituição"><figcaption data-label="Figura 19">Seleção da aplicação Cuida+ Instituição.</figcaption></figure>
+</section>
+
+<section id="sec7" class="page-break">
+  <h1>7. Protótipo e validação</h1>
+  <p>O protótipo apresenta as oito funcionalidades numa mesma aplicação. A página de configuração permite alternar entre Casa e Instituição. Na configuração Casa, as opções F08 e F11 são retiradas da navegação sem apagar os dados nem duplicar componentes.</p>
+  <table>
+    <caption data-label="Tabela 6">Operações acrescentadas na API</caption>
+    <thead><tr><th>Funcionalidade</th><th>Operações principais</th></tr></thead>
+    <tbody>
+      <tr><td>F05</td><td>POST /api/medications, POST /api/medications/:id/dispense e POST /api/dispenses/:id/resolve</td></tr>
+      <tr><td>F06</td><td>POST /api/safety/simulate e POST /api/safety/:id/resolve</td></tr>
+      <tr><td>F08</td><td>POST /api/vitals</td></tr>
+      <tr><td>F11</td><td>POST /api/emergencies e POST /api/emergencies/:id/acknowledge</td></tr>
+      <tr><td>Configuração</td><td>PUT /api/configuration</td></tr>
+    </tbody>
+  </table>
+  <h2 class="page-break">7.1 Funcionalidades básicas revistas</h2>
+  <div class="two-figures">
+    <figure><img src="../images/prototype/02-perfil-idoso.png" alt="Perfil do idoso"><figcaption data-label="Figura 20">F01: atualização validada do perfil.</figcaption></figure>
+    <figure><img src="../images/prototype/03-contactos-familiares.png" alt="Contactos familiares"><figcaption data-label="Figura 21">F02: contactos ordenados por prioridade.</figcaption></figure>
+  </div>
+  <div class="two-figures">
+    <figure><img src="../images/prototype/05-deteccao-queda.png" alt="Deteção de queda"><figcaption data-label="Figura 22">F03: alerta ativo e resposta do cuidador.</figcaption></figure>
+    <figure><img src="../images/prototype/04-tensao-arterial.png" alt="Tensão arterial"><figcaption data-label="Figura 23">F04: classificação e histórico.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page-break">
+  <h1>7.2 F05 Gestão de medicação</h1>
+  <p>A demonstração incluiu a criação de um medicamento, libertação de doses, confirmação de recolha e registo de omissão. A interface apresenta stock, horário e histórico.</p>
+  <figure class="screenshot"><img src="../images/prototype/06-medicacao.png" alt="Página de medicação"><figcaption data-label="Figura 24">Captura real da funcionalidade F05.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>7.3 F06 Prevenção de acidentes domésticos</h1>
+  <p>Foram testados eventos de gás e fumo. Em ambos, a válvula foi fechada, o fogão desligado e a notificação do cuidador registada como simulação.</p>
+  <figure class="screenshot"><img src="../images/prototype/07-seguranca-domestica.png" alt="Página de segurança doméstica"><figcaption data-label="Figura 25">Captura real da funcionalidade F06 durante um evento de gás.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>7.4 F08 Monitorização de sinais vitais</h1>
+  <p>A leitura de teste com 118 batimentos por minuto, 90 por cento de SpO2 e 38,2 graus Celsius foi assinalada como anomalia. O histórico conserva os valores e o estado.</p>
+  <figure class="screenshot"><img src="../images/prototype/08-sinais-vitais.png" alt="Página de sinais vitais"><figcaption data-label="Figura 26">Captura real da funcionalidade F08.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>7.5 F11 Integração com emergência</h1>
+  <p>O pedido foi associado a uma queda confirmada e enviado depois do consentimento. A referência EMS ficou visível e a resposta simulada foi associada ao mesmo registo.</p>
+  <figure class="screenshot"><img src="../images/prototype/09-emergencia.png" alt="Página de emergência"><figcaption data-label="Figura 27">Captura real da funcionalidade F11 após reconciliação.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>7.6 Configurações no protótipo</h1>
+  <p>As capturas seguintes comprovam a alternância no protótipo. A seleção altera a navegação e mantém a mesma base de código.</p>
+  <div class="two-figures">
+    <figure><img src="../images/prototype/10-configuracao-casa.png" alt="Protótipo configuração Casa"><figcaption data-label="Figura 28">Cuida+ Casa activo.</figcaption></figure>
+    <figure><img src="../images/prototype/11-configuracao-institucional.png" alt="Protótipo configuração Instituição"><figcaption data-label="Figura 29">Cuida+ Instituição activo.</figcaption></figure>
+  </div>
+  <h2>7.7 Versão móvel</h2>
+  <p>A página foi verificada a 390 por 844 píxeis. A navegação mantém os nomes das opções, usa deslocamento horizontal na própria barra e apresenta alvos com pelo menos 44 píxeis de altura.</p>
+  <figure class="compact"><img src="../images/prototype/12-mobile.png" alt="Versão móvel"><figcaption data-label="Figura 30">Página inicial em ecrã móvel.</figcaption></figure>
+</section>
+
+<section class="page-break">
+  <h1>7.8 Verificação efectuada</h1>
+  <table>
+    <caption data-label="Tabela 7">Resultados dos testes</caption>
+    <thead><tr><th>Verificação</th><th>Resultado</th><th>Âmbito</th></tr></thead>
+    <tbody>
+      <tr><td>Testes automáticos da API</td><td>10 aprovados em 10</td><td>Oito funcionalidades, validações e configurações</td></tr>
+      <tr><td>Fluxos no navegador</td><td>Todos concluídos</td><td>F01 a F06, F08, F11 e duas configurações</td></tr>
+      <tr><td>Erros de consola</td><td>Zero</td><td>Execução completa dos fluxos</td></tr>
+      <tr><td>Respostas 404</td><td>Zero</td><td>Execução completa dos fluxos</td></tr>
+      <tr><td>ESLint</td><td>Sem erros</td><td>Código da aplicação</td></tr>
+      <tr><td>TypeScript e Vite</td><td>Build concluído</td><td>Versão de produção</td></tr>
+      <tr><td>Auditoria npm</td><td>Zero vulnerabilidades conhecidas</td><td>Dependências de produção</td></tr>
+      <tr><td>Versão móvel</td><td>Sem overflow horizontal</td><td>390 por 844 píxeis e alvos de pelo menos 44 píxeis</td></tr>
+    </tbody>
+  </table>
+  <p>Durante os testes encontrei e corrigi um problema nas notificações: o temporizador de uma mensagem anterior podia fechar a mensagem seguinte. Também acrescentei o ícone da aplicação para eliminar um pedido 404. A validação foi repetida depois das correções.</p>
+  <div class="note warning"><strong>Limites da verificação:</strong> não foram testados precisão clínica, autenticação, cifragem, carga distribuída, disponibilidade prolongada ou integrações reais. Os dados de demonstração são fictícios.</div>
+</section>
+
+<section id="sec8" class="page-break dense">
+  <h1>8. Rastreabilidade e instruções</h1>
+  <table>
+    <caption data-label="Tabela 8">Correspondência entre modelo, código e verificação</caption>
+    <thead><tr><th>Função</th><th>Controlo e domínio</th><th>Sequência</th><th>Verificação</th></tr></thead>
+    <tbody>
+      <tr><td>F01</td><td>ProfileController e Elder</td><td>Não exigida</td><td>Perfil válido e dados inválidos</td></tr>
+      <tr><td>F02</td><td>ContactController e FamilyContact</td><td>Não exigida</td><td>Prioridade, criação e remoção</td></tr>
+      <tr><td>F03</td><td>FallController e FallIncident</td><td>Não exigida</td><td>Alerta único, notificação e resolução</td></tr>
+      <tr><td>F04</td><td>ReadingController e BloodReading</td><td>Não exigida</td><td>Classificação e limites</td></tr>
+      <tr><td>F05</td><td>MedicationController, Medication e Dose</td><td>Figura 13</td><td>Stock, recolha, omissão e duplicação</td></tr>
+      <tr><td>F06</td><td>SafetyController e SafetyIncident</td><td>Figura 14</td><td>Gás, fumo e ações de segurança</td></tr>
+      <tr><td>F08</td><td>VitalsController e VitalReading</td><td>Figura 15</td><td>Leitura e anomalia</td></tr>
+      <tr><td>F11</td><td>EmergencyController e EmergencyRequest</td><td>Figura 16</td><td>Consentimento, mínimos e reconciliação</td></tr>
+    </tbody>
+  </table>
+  <h2>8.1 Executar o protótipo</h2>
+  <p>Na pasta <code>prototype</code>, com Node.js 20 ou superior:</p>
+  <pre>npm install
+npm run dev -- --host 0.0.0.0 --port 3000</pre>
+  <p>Abrir <code>http://localhost:3000</code>. A API é iniciada em <code>127.0.0.1:3001</code> e o Vite encaminha os pedidos <code>/api</code>. Os dados ficam em <code>server/data/db.json</code>. Para repor a demonstração, usar <code>POST /api/reset</code>.</p>
+  <h2>8.2 Repetir as verificações</h2>
+  <pre>npm test
+npm run lint
+npm run build
+npm audit --omit=dev</pre>
+  <p>Com o servidor em execução, <code>node scripts/capture.mjs</code> repete os fluxos e as capturas. O script <code>node scripts/measure-performance.mjs</code> mede a API local sem necessidade do servidor de desenvolvimento.</p>
+  <h2>8.3 Estrutura da entrega</h2>
+  <table>
+    <thead><tr><th>Pasta ou ficheiro</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td>prototype</td><td>Interface, API, persistência, testes e instruções.</td></tr>
+      <tr><td>models</td><td>BPMN e requisitos do Sprint 1 revistos, arquitetura e SPL.</td></tr>
+      <tr><td>images</td><td>Diagramas exportados, gráficos e capturas reais.</td></tr>
+      <tr><td>scripts</td><td>Geração reproduzível dos modelos e planeamento.</td></tr>
+      <tr><td>MSP_Sprint2_CuidaMais.pdf</td><td>Relatório final.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sec9" class="page-break">
+  <h1>9. Conclusão</h1>
+  <p class="lead">O segundo sprint transformou o protótipo básico num incremento com oito funcionalidades e uma arquitetura documentada. As novas regras de medicação, segurança doméstica, sinais vitais e emergência foram implementadas e verificadas.</p>
+  <p>A separação entre interface, controlo, domínio e infraestrutura facilita a continuação do projeto. Os adaptadores deixam claras as fronteiras onde poderão ser ligados dispositivos e serviços reais. O modelo SPL mostra ainda como a mesma base pode originar as aplicações Casa e Instituição.</p>
+  <p>As principais limitações são a persistência JSON para um único utilizador, a ausência de autenticação e cifragem, e as integrações simuladas. Estas limitações não impedem a validação académica dos fluxos, mas teriam de ser resolvidas antes de uma utilização real.</p>
+  <h2>Identificação e repositório</h2>
+  <p><strong>Autor:</strong> Rodrigo Alexandre Vitória Mira<br>
+  <strong>Número:</strong> 79432<br>
+  <strong>Modalidade:</strong> trabalho individual<br>
+  <strong>Repositório:</strong> https://github.com/p215064/MSP-CuidaMais-Sprint2</p>
+  <div class="signature">Relatório preparado para entrega em 6 de dezembro de 2026.</div>
+</section>
+</body>
+</html>

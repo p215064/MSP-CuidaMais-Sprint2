@@ -1,0 +1,22 @@
+export type Elder = { name: string; birthDate: string; phone: string; address: string; conditions: string; notes: string };
+export type Contact = { id: string; name: string; relationship: string; phone: string; email: string; priority: number };
+export type Reading = { id: string; systolic: number; diastolic: number; pulse: number; measuredAt: string };
+export type Fall = { id: string; detectedAt: string; status: 'active' | 'confirmed' | 'false_alarm'; source: string; confidence: number; location: string; notifications: { name: string; channel: string; status: string }[] };
+export type Medication = { id: string; name: string; dose: string; schedule: string; stock: number; active: boolean };
+export type Dispense = { id: string; medicationId: string; medicationName: string; dose: string; dispensedAt: string; status: 'pending' | 'taken' | 'missed'; notifications?: { name: string; channel: string }[] };
+export type SafetyIncident = { id: string; type: 'gas' | 'smoke'; detectedAt: string; status: 'active' | 'resolved'; actions: string[] };
+export type Vital = { id: string; heartRate: number; oxygen: number; temperature: number; measuredAt: string; anomaly: boolean };
+export type Emergency = { id: string; reference: string; reason: string; createdAt: string; status: 'sent' | 'acknowledged'; service: string; sharedData: { name: string; conditions: string; location: string }; externalMessage?: string };
+export type State = {
+  configuration: 'home' | 'institution';
+  elder: Elder;
+  contacts: Contact[];
+  readings: Reading[];
+  falls: Fall[];
+  medications: Medication[];
+  dispenses: Dispense[];
+  safety: { gasValveOpen: boolean; stoveOn: boolean; sensors: { gasPpm: number; smokeLevel: number }; incidents: SafetyIncident[] };
+  vitals: Vital[];
+  emergencies: Emergency[];
+};
+export type View = 'inicio' | 'perfil' | 'contactos' | 'tensao' | 'alertas' | 'medicacao' | 'seguranca' | 'vitais' | 'emergencia' | 'configuracao';

@@ -1,0 +1,9 @@
+Funcionalidade;Requisito;Caso de uso;Controlo;Domínio;Sequência;Teste
+F01;RF01;Registar conta;ProfileController;Elder;Não exigida;atualiza o perfil e rejeita dados inválidos
+F02;RF02;Adicionar contactos;ContactController;FamilyContact;Não exigida;adiciona contactos por prioridade e remove
+F03;RF03;Detetar queda;FallController;FallIncident;Não exigida;deteta queda, notifica contactos e resolve
+F04;RF04;Monitorizar tensão;ReadingController;BloodReading;Não exigida;regista medição válida e valida limites
+F05;RF05;Gerir medicação;MedicationController;Medication e Dose;01-f05-medicacao;liberta medicação e impede dose duplicada
+F06;RF06;Prevenir acidentes;SafetyController;SafetyIncident;02-f06-seguranca;deteta risco e executa ações
+F08;RF08;Monitorizar sinais vitais;VitalsController;VitalReading;03-f08-sinais-vitais;regista sinais vitais e assinala anomalia
+F11;RF11;Comunicar emergência;EmergencyController;EmergencyRequest;04-f11-emergencia;partilha mínimos e reconcilia resposta
