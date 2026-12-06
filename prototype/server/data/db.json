@@ -6,7 +6,7 @@
     "birthDate": "1946-05-12",
     "phone": "912 345 678",
     "address": "Rua das Flores, 12, Porto",
-    "conditions": "Hipertensão e mobilidade reduzida",
+    "conditions": "Hipertensão",
     "notes": "Usa andarilho. Prefere contacto telefónico."
   },
   "contacts": [
@@ -19,14 +19,6 @@
       "priority": 1
     },
     {
-      "id": "8631c0b7-17ff-4d32-9ddb-d666cef2e981",
-      "name": "Rita Silva",
-      "relationship": "Neta",
-      "phone": "915 111 222",
-      "email": "rita.silva@example.com",
-      "priority": 1
-    },
-    {
       "id": "contact-2",
       "name": "João Silva",
       "relationship": "Filho",
@@ -36,13 +28,6 @@
     }
   ],
   "readings": [
-    {
-      "id": "3e1adbdc-563d-4f1e-8263-5a5a8e6d23d4",
-      "systolic": 138,
-      "diastolic": 84,
-      "pulse": 73,
-      "measuredAt": "2026-12-05T17:20:04.720Z"
-    },
     {
       "id": "reading-1",
       "systolic": 128,
@@ -65,44 +50,14 @@
       "measuredAt": "2026-10-24T08:20:00.000Z"
     }
   ],
-  "falls": [
-    {
-      "id": "fb988e84-95cd-4cab-8afb-1e05919853bc",
-      "detectedAt": "2026-12-05T17:20:04.934Z",
-      "status": "confirmed",
-      "source": "Acelerómetro (simulação)",
-      "confidence": 0.96,
-      "location": "Sala de estar",
-      "notifications": [
-        {
-          "contactId": "contact-1",
-          "name": "Ana Silva",
-          "channel": "SMS simulado",
-          "status": "sent"
-        },
-        {
-          "contactId": "8631c0b7-17ff-4d32-9ddb-d666cef2e981",
-          "name": "Rita Silva",
-          "channel": "SMS simulado",
-          "status": "sent"
-        },
-        {
-          "contactId": "contact-2",
-          "name": "João Silva",
-          "channel": "SMS simulado",
-          "status": "sent"
-        }
-      ],
-      "resolvedAt": "2026-12-05T17:20:05.095Z"
-    }
-  ],
+  "falls": [],
   "medications": [
     {
       "id": "med-1",
       "name": "Lisinopril",
       "dose": "10 mg",
       "schedule": "08:00",
-      "stock": 11,
+      "stock": 12,
       "active": true
     },
     {
@@ -110,95 +65,21 @@
       "name": "Metformina",
       "dose": "500 mg",
       "schedule": "12:30",
-      "stock": 19,
-      "active": true
-    },
-    {
-      "id": "743e5821-9ea8-414c-9802-3cca3976c0f7",
-      "name": "Vitamina D",
-      "dose": "1000 UI",
-      "schedule": "18:00",
-      "stock": 30,
+      "stock": 20,
       "active": true
     }
   ],
-  "dispenses": [
-    {
-      "id": "0310ea9f-015f-4693-8cff-e0325425ef57",
-      "medicationId": "med-2",
-      "medicationName": "Metformina",
-      "dose": "500 mg",
-      "dispensedAt": "2026-12-05T17:20:05.510Z",
-      "status": "missed",
-      "resolvedAt": "2026-12-05T17:20:05.587Z",
-      "notifications": [
-        {
-          "name": "Ana Silva",
-          "channel": "SMS simulado"
-        },
-        {
-          "name": "Rita Silva",
-          "channel": "SMS simulado"
-        },
-        {
-          "name": "João Silva",
-          "channel": "SMS simulado"
-        }
-      ]
-    },
-    {
-      "id": "a7d7cef1-7d86-4b25-9c2a-be49161bbf1a",
-      "medicationId": "med-1",
-      "medicationName": "Lisinopril",
-      "dose": "10 mg",
-      "dispensedAt": "2026-12-05T17:20:05.351Z",
-      "status": "taken",
-      "resolvedAt": "2026-12-05T17:20:05.441Z"
-    }
-  ],
+  "dispenses": [],
   "safety": {
-    "gasValveOpen": false,
-    "stoveOn": false,
+    "gasValveOpen": true,
+    "stoveOn": true,
     "sensors": {
       "gasPpm": 0,
       "smokeLevel": 0
     },
-    "incidents": [
-      {
-        "id": "6a039634-04a4-4833-bc44-1e895798c27c",
-        "type": "smoke",
-        "detectedAt": "2026-12-05T17:20:08.726Z",
-        "status": "resolved",
-        "actions": [
-          "Válvula de gás fechada",
-          "Fogão desligado",
-          "Cuidador notificado (simulação)"
-        ],
-        "resolvedAt": "2026-12-05T17:20:08.809Z"
-      },
-      {
-        "id": "8c161fe3-4a34-4f33-9b97-8d8b7f9c2ef5",
-        "type": "gas",
-        "detectedAt": "2026-12-05T17:20:07.415Z",
-        "status": "resolved",
-        "actions": [
-          "Válvula de gás fechada",
-          "Fogão desligado",
-          "Cuidador notificado (simulação)"
-        ],
-        "resolvedAt": "2026-12-05T17:20:08.638Z"
-      }
-    ]
+    "incidents": []
   },
   "vitals": [
-    {
-      "id": "3557f345-a97e-4ce1-b0ce-dff5c5810336",
-      "heartRate": 118,
-      "oxygen": 90,
-      "temperature": 38.2,
-      "measuredAt": "2026-12-05T17:20:08.971Z",
-      "anomaly": true
-    },
     {
       "id": "vital-1",
       "heartRate": 72,
@@ -208,22 +89,5 @@
       "anomaly": false
     }
   ],
-  "emergencies": [
-    {
-      "id": "12b21459-12b1-43d6-a703-23e30f8bb150",
-      "reference": "EMS-AA7595A9",
-      "reason": "Queda confirmada com dor na anca",
-      "createdAt": "2026-12-05T17:20:10.755Z",
-      "status": "acknowledged",
-      "service": "Serviço de emergência simulado",
-      "sharedData": {
-        "name": "Maria Silva",
-        "conditions": "Hipertensão e mobilidade reduzida",
-        "location": "Rua das Flores, 12, Porto"
-      },
-      "fallId": "fb988e84-95cd-4cab-8afb-1e05919853bc",
-      "acknowledgedAt": "2026-12-05T17:20:10.830Z",
-      "externalMessage": "Equipa atribuída. Resposta externa simulada."
-    }
-  ]
+  "emergencies": []
 }

@@ -1,0 +1,53 @@
+CUIDA+ SPRINT 2 | RESUMO PARA A APRESENTACAO
+Rodrigo Alexandre Vitoria Mira | 79432 | Trabalho individual
+
+ARRANQUE
+1. Duplo clique em INICIAR_APRESENTACAO.bat.
+2. Esperar que abra http://127.0.0.1:3000.
+3. Abrir tambem MSP_Sprint2_CuidaMais.pdf.
+4. Nao fechar a janela Cuida+ Servidor durante a demonstracao.
+
+FRASE INICIAL
+"O Cuida+ apoia idosos na monitorizacao, prevencao de incidentes e contacto
+com cuidadores. Mantive quatro funcoes basicas e acrescentei quatro novas.
+Os dispositivos e servicos externos sao simulacoes identificadas."
+
+ORDEM DA DEMONSTRACAO
+1. Pagina inicial: configuracao Instituicao e oito funcionalidades.
+2. Perfil: F01, dados e validacao.
+3. Contactos: F02, prioridade e notificacoes.
+4. Tensao: F04, registar 138, 84 e 73.
+5. Quedas: Simular queda, mostrar alerta, Confirmar queda.
+6. Medicacao: Lisinopril, Libertar dose, Recolhida.
+   Se houver tempo: Metformina, Libertar dose, Registar omissao.
+7. Seguranca: Simular gas, mostrar valvula e fogao, Marcar como resolvido.
+8. Sinais vitais: registar 118, 90 e 38.2, explicar anomalia.
+9. Emergencia: motivo "Queda confirmada com dor na anca", associar queda,
+   consentimento, Enviar pedido, mostrar EMS, Simular resposta.
+10. Configuracao: Casa, mostrar seis funcoes, voltar a Instituicao.
+
+PAGINAS DO RELATORIO
+4 planeamento | 6 contexto | 8 logica | 9 subsistemas
+17 medicacao | 20 emergencia | 21 SPL | 31 testes | 32 rastreabilidade
+Capturas de recurso: 24 a 30.
+
+ARQUITETURA EM UMA FRASE
+"A interface comunica com a API, a API aplica as regras e guarda os dados,
+e os adaptadores separam o nucleo dos dispositivos e servicos simulados."
+
+RESPOSTAS ESSENCIAIS
+Real: interface, API, validacoes, persistencia, testes e capturas.
+Simulado: wearable, dispensador, sensores, atuadores, SMS e emergencia.
+Novidades: F05, F06, F08, F11, arquitetura, sequencias, SPL e configuracoes.
+Testes: 10 aprovados, fluxos no navegador, build e auditoria concluidos.
+Privacidade: consentimento e partilha apenas de nome, condicoes e localizacao.
+Limitacoes: JSON, sem autenticacao ou cifragem, integracoes simuladas.
+
+SE FALHAR
+Sem Internet: o prototipo local continua a funcionar.
+Dados alterados: fechar o servidor e executar novamente o ficheiro BAT.
+Nao arranca: usar as capturas reais nas paginas 24 a 30 do PDF.
+
+FECHO
+"O incremento tem oito funcionalidades, duas configuracoes e rastreabilidade
+entre modelos, codigo e testes. As limitacoes estao assumidas no relatorio."

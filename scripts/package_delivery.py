@@ -9,6 +9,9 @@ PREFIX = Path("MSP_Sprint2_CuidaMais")
 REQUIRED = {
     "MSP_Sprint2_CuidaMais.pdf",
     "ENTREGA.md",
+    "APRESENTACAO.md",
+    "RESUMO_APRESENTACAO.txt",
+    "INICIAR_APRESENTACAO.bat",
     "repository.txt",
     "prototype/README.md",
     "prototype/package.json",

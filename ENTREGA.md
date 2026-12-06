@@ -57,6 +57,14 @@ npm audit --omit=dev
 
 As instruções para capturas, desempenho, configurações e API estão em `prototype/README.md`.
 
+## Preparar a apresentação
+
+Fazer duplo clique em `INICIAR_APRESENTACAO.bat`. O ficheiro verifica os requisitos, instala as dependências apenas quando necessário, inicia a aplicação, repõe os dados de demonstração e abre o navegador.
+
+`APRESENTACAO.md` contém o roteiro completo, as frases de explicação, as páginas do relatório, as perguntas prováveis e o plano de recurso. `RESUMO_APRESENTACAO.txt` é a versão curta para manter aberta durante a apresentação.
+
+Para terminar o protótipo, fechar a janela `Cuida+ Servidor`.
+
 ## Submeter no Moodle
 
 1. Abrir `MSP_Sprint2_CuidaMais.pdf` e confirmar o nome, o número 79432 e as 33 páginas.
